@@ -1,9 +1,12 @@
 package com.example.lab;
 
 import android.os.Bundle;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentTransaction;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity
+        implements FirstFragment.OnButtonClickListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -11,10 +14,15 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         if (savedInstanceState == null) {
-            getSupportFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.fragment_container, new FirstFragment())
-                    .commit();
+            FirstFragment fragment = new FirstFragment();
+            FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
+            transaction.add(R.id.fragment_container, fragment);
+            transaction.commit();
         }
+    }
+
+    @Override
+    public void onButtonClick(String message) {
+        Toast.makeText(this, "Activity получила: " + message, Toast.LENGTH_LONG).show();
     }
 }
