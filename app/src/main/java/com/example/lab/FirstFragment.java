@@ -1,14 +1,17 @@
 package com.example.lab;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import com.example.lab.SecondActivity;
 
 public class FirstFragment extends Fragment {
 
@@ -27,19 +30,42 @@ public class FirstFragment extends Fragment {
             throw new RuntimeException("Activity must implement OnButtonClickListener");
         }
     }
-
+    /**
+     * БИЗНЕС-ЗАДАЧА ДЛЯ INTENT FLAGS:
+     * В приложении есть экран "Выход" (SecondActivity).
+     * После перехода на него пользователь не должен возвращаться
+     * к предыдущему экрану через кнопку "Назад", так как это
+     * нарушает логику выхода из системы/завершения сессии.
+     * Используются флаги: FLAG_ACTIVITY_CLEAR_TOP и FLAG_ACTIVITY_NEW_TASK.
+     */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        Button button = new Button(getContext());
-        button.setText("Нажми меня!");
-        button.setAllCaps(false);
+        LinearLayout layout = new LinearLayout(getContext());
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(50, 50, 50, 50);
 
-        button.setOnClickListener(v -> {
+        Button callbackButton = new Button(getContext());
+        callbackButton.setText("Вызвать колбэк");
+        callbackButton.setOnClickListener(v -> {
             listener.onButtonClick("Привет от фрагмента!");
             Toast.makeText(getContext(), "Колбэк вызван!", Toast.LENGTH_SHORT).show();
         });
 
-        return button;
+        Button intentButton = new Button(getContext());
+        intentButton.setText("Открыть SecondActivity (с флагами)");
+        intentButton.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), SecondActivity.class);
+            intent.putExtra("EXTRA_MESSAGE", "Это сообщение из фрагмента");
+
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+
+            startActivity(intent);
+        });
+
+        layout.addView(callbackButton);
+        layout.addView(intentButton);
+
+        return layout;
     }
 }
