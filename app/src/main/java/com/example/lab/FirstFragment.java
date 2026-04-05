@@ -3,15 +3,15 @@ package com.example.lab;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.LayoutInflater;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import com.example.lab.SecondActivity;
+import androidx.fragment.app.FragmentTransaction;
 
 public class FirstFragment extends Fragment {
 
@@ -30,6 +30,7 @@ public class FirstFragment extends Fragment {
             throw new RuntimeException("Activity must implement OnButtonClickListener");
         }
     }
+
     /**
      * БИЗНЕС-ЗАДАЧА ДЛЯ INTENT FLAGS:
      * В приложении есть экран "Выход" (SecondActivity).
@@ -41,19 +42,20 @@ public class FirstFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
         LinearLayout layout = new LinearLayout(getContext());
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(50, 50, 50, 50);
 
         Button callbackButton = new Button(getContext());
-        callbackButton.setText("Вызвать колбэк");
+        callbackButton.setText("1. Вызвать колбэк");
         callbackButton.setOnClickListener(v -> {
             listener.onButtonClick("Привет от фрагмента!");
             Toast.makeText(getContext(), "Колбэк вызван!", Toast.LENGTH_SHORT).show();
         });
 
         Button intentButton = new Button(getContext());
-        intentButton.setText("Открыть SecondActivity (с флагами)");
+        intentButton.setText("2. Открыть SecondActivity (с флагами)");
         intentButton.setOnClickListener(v -> {
             Intent intent = new Intent(getActivity(), SecondActivity.class);
             intent.putExtra("EXTRA_MESSAGE", "Это сообщение из фрагмента");
@@ -63,8 +65,18 @@ public class FirstFragment extends Fragment {
             startActivity(intent);
         });
 
+        Button backstackButton = new Button(getContext());
+        backstackButton.setText("3. Запустить мастер заказа (3 шага)");
+        backstackButton.setOnClickListener(v -> {
+            FragmentTransaction transaction = getParentFragmentManager().beginTransaction();
+            transaction.replace(R.id.fragment_container, new Step1Fragment());
+            transaction.addToBackStack("master");
+            transaction.commit();
+        });
+
         layout.addView(callbackButton);
         layout.addView(intentButton);
+        layout.addView(backstackButton);
 
         return layout;
     }
