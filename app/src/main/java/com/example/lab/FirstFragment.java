@@ -13,6 +13,10 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.example.lab.lab3.LinearChatFragment;
+import com.example.lab.lab3.ConstraintChatFragment;
+import com.example.lab.lab3.ImageViewerFragment;
+
 public class FirstFragment extends Fragment {
 
     public interface OnButtonClickListener {
@@ -65,6 +69,7 @@ public class FirstFragment extends Fragment {
             startActivity(intent);
         });
 
+
         Button backstackButton = new Button(getContext());
         backstackButton.setText("3. Запустить мастер заказа (3 шага)");
         backstackButton.setOnClickListener(v -> {
@@ -74,9 +79,39 @@ public class FirstFragment extends Fragment {
             transaction.commit();
         });
 
+        Button linearChatButton = new Button(getContext());
+        linearChatButton.setText("4. LinearLayout Чат");
+        linearChatButton.setOnClickListener(v -> {
+            FragmentTransaction transaction = getParentFragmentManager().beginTransaction();
+            transaction.replace(R.id.fragment_container, new LinearChatFragment());
+            transaction.addToBackStack("linear_chat");
+            transaction.commit();
+        });
+
+        Button constraintChatButton = new Button(getContext());
+        constraintChatButton.setText("5. ConstraintLayout Чат");
+        constraintChatButton.setOnClickListener(v -> {
+            FragmentTransaction transaction = getParentFragmentManager().beginTransaction();
+            transaction.replace(R.id.fragment_container, new ConstraintChatFragment());
+            transaction.addToBackStack("constraint_chat");
+            transaction.commit();
+        });
+
+        Button imageViewerButton = new Button(getContext());
+        imageViewerButton.setText("6. FrameLayout Просмотрщик");
+        imageViewerButton.setOnClickListener(v -> {
+            FragmentTransaction transaction = getParentFragmentManager().beginTransaction();
+            transaction.replace(R.id.fragment_container, new ImageViewerFragment());
+            transaction.addToBackStack("image_viewer");
+            transaction.commit();
+        });
+
         layout.addView(callbackButton);
         layout.addView(intentButton);
         layout.addView(backstackButton);
+        layout.addView(linearChatButton);
+        layout.addView(constraintChatButton);
+        layout.addView(imageViewerButton);
 
         return layout;
     }
