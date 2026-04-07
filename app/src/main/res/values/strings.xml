@@ -1,4 +1,9 @@
 <resources>
-    <string name="app_name">Lab2</string>
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="app_name">Lab2 Navigation</string>
+    <string name="enter_message">Введите сообщение...</string>
+    <string name="send">Отправить</string>
+    <string name="enter_name">Введите ваше имя</string>
+    <string name="open_second">Открыть выбор даты</string>
+    <string name="select_date">Выберите дату и время:</string>
+    <string name="ok">OK</string>
 </resources>

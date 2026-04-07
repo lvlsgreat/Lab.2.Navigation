@@ -25,6 +25,7 @@ public class MainActivity extends BaseActivity
 
     @Override
     public void onButtonClick(String message) {
+
         showLongToast("Activity получила: " + message);
     }
 }
